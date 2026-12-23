@@ -1,0 +1,13 @@
+[package]
+name = "calculator"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+havasu_ui.workspace = true
+
+[dev-dependencies]
+havasu_ui = { workspace = true, features = ["test-support"] }
+image = { version = "0.25", default-features = false, features = ["png"] }

@@ -1,0 +1,30 @@
+[package]
+name = "havasu_ui"
+description = "Liquid glass UI for GPUI, on every desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = ["runtime-shaders"]
+# Compile the Metal shaders when an app starts, instead of while building it, which needs Xcode's
+# Metal toolchain. Turn it off for release builds that should start a few milliseconds sooner.
+runtime-shaders = ["gpui_platform/runtime_shaders"]
+# Offscreen rendering, for screenshot tests.
+test-support = ["gpui/test-support", "gpui_platform/test-support"]
+
+[dependencies]
+anyhow = "1"
+gpui = { path = "../../gpui-patches/gpui", version = "0.3.0" }
+gpui_platform = { path = "../../gpui-patches/gpui_platform", version = "0.3.0", features = ["font-kit", "wayland", "x11"] }
+unicode-segmentation = "1.11"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "NSAppearance", "NSFontDescriptor", "NSGraphicsContext", "NSImage", "NSResponder", "NSView", "NSWindow", "objc2-core-foundation", "objc2-core-graphics"] }
+objc2-core-graphics = { version = "0.3.2", default-features = false, features = ["std", "CGBitmapContext", "CGContext", "CGColorSpace", "CGImage"] }
+raw-window-handle = "0.6"
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSGeometry", "NSString"] }
+
+[dev-dependencies]
+havasu_ui = { path = ".", features = ["test-support"] }

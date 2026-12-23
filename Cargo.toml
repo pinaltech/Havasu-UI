@@ -1,0 +1,17 @@
+[workspace]
+resolver = "3"
+members = ["crates/havasu_ui", "examples/calculator", "examples/gallery"]
+# A fork of GPUI 0.3.0 with a glass primitive. See gpui-patches/README.md.
+exclude = ["gpui-patches"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[workspace.dependencies]
+havasu_ui = { path = "crates/havasu_ui" }
+
+# GPUI is unpleasantly slow without optimizations, and nobody debugs into it from here.
+[profile.dev.package."*"]
+opt-level = 2
