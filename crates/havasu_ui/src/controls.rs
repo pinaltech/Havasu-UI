@@ -679,9 +679,14 @@ impl RenderOnce for SidebarList {
                             .aria_selected(is_selected)
                             .on_click(options.choose(index))
                             .child(match icon {
-                                SidebarIcon::Symbol(symbol) => {
-                                    symbol.color(color(symbol_color)).into_any_element()
-                                }
+                                // Symbols differ in width, but the titles should line up.
+                                SidebarIcon::Symbol(symbol) => div()
+                                    .flex()
+                                    .flex_none()
+                                    .w(px(18.))
+                                    .justify_center()
+                                    .child(symbol.color(color(symbol_color)))
+                                    .into_any_element(),
                                 SidebarIcon::Picture(picture) => picture,
                             })
                             .child(div().flex_1().truncate().child(title))

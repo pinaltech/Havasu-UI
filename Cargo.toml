@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/havasu_ui", "examples/calculator", "examples/gallery"]
+members = ["crates/havasu_ui", "examples/calculator", "examples/music"]
 # A fork of GPUI 0.3.0 with a glass primitive. See gpui-patches/README.md.
 exclude = ["gpui-patches"]
 
